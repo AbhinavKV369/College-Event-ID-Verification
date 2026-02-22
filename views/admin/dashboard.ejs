@@ -1,0 +1,126 @@
+<%- include('../partials/header') %>
+
+    <div class="dashboard">
+
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h2>📊 Admin Dashboard</h2>
+            <p>Welcome, <strong>
+                    <%= admin.username %>
+                </strong>! Here's an overview of all registrations.</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card stat-total">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <h3>
+                        <%= totalRegistrations %>
+                    </h3>
+                    <p>Total Registrations</p>
+                </div>
+            </div>
+            <div class="stat-card stat-verified">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <h3>
+                        <%= verifiedCount %>
+                    </h3>
+                    <p>Verified</p>
+                </div>
+            </div>
+            <div class="stat-card stat-rejected">
+                <div class="stat-icon">❌</div>
+                <div class="stat-info">
+                    <h3>
+                        <%= rejectedCount %>
+                    </h3>
+                    <p>Rejected</p>
+                </div>
+            </div>
+            <div class="stat-card stat-events">
+                <div class="stat-icon">🎪</div>
+                <div class="stat-info">
+                    <h3>
+                        <%= events.length %>
+                    </h3>
+                    <p>Total Events</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registrations Table -->
+        <div class="table-section">
+            <h3>📝 All Registrations</h3>
+
+            <% if (registrations.length===0) { %>
+                <div class="empty-state">
+                    <p>No registrations found yet.</p>
+                </div>
+                <% } else { %>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Event</th>
+                                    <th>Name</th>
+                                    <th>Reg. No.</th>
+                                    <th>Department</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Rejection Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% registrations.forEach((reg, index)=> { %>
+                                    <tr class="<%= reg.status === 'Verified' ? 'row-verified' : 'row-rejected' %>">
+                                        <td>
+                                            <%= index + 1 %>
+                                        </td>
+                                        <td>
+                                            <%= reg.event ? reg.event.title : 'N/A' %>
+                                        </td>
+                                        <td>
+                                            <%= reg.submittedName %>
+                                        </td>
+                                        <td><code><%= reg.submittedRegisterNumber %></code></td>
+                                        <td>
+                                            <%= reg.submittedDepartment %>
+                                        </td>
+                                        <td>
+                                            <%= reg.submittedEmail %>
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="status-badge <%= reg.status === 'Verified' ? 'badge-success' : 'badge-danger' %>">
+                                                <%= reg.status %>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <%= new Date(reg.createdAt).toLocaleDateString('en-IN') %>
+                                        </td>
+                                        <td class="rejection-cell">
+                                            <% if (reg.rejectionReason) { %>
+                                                <span class="rejection-text" title="<%= reg.rejectionReason %>">
+                                                    <%= reg.rejectionReason.length> 50 ?
+                                                        reg.rejectionReason.substring(0, 50) + '...' :
+                                                        reg.rejectionReason %>
+                                                </span>
+                                                <% } else { %>
+                                                    <span class="text-muted">—</span>
+                                                    <% } %>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                    <% } %>
+        </div>
+
+    </div>
+
+    <%- include('../partials/footer') %>

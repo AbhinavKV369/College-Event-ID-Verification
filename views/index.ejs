@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+    <section class="hero">
+        <h1>🎓 Digital Event ID Verification Portal</h1>
+        <p>Register for college events and get instantly verified!</p>
+    </section>
+
+    <section class="events-section">
+        <h2>📅 Upcoming Events</h2>
+
+        <% if (events.length===0) { %>
+            <div class="empty-state">
+                <p>No events available at the moment. Please check back later.</p>
+            </div>
+            <% } else { %>
+                <div class="events-grid">
+                    <% events.forEach(event=> { %>
+                        <div class="event-card">
+                            <div class="event-card-header">
+                                <h3>
+                                    <%= event.title %>
+                                </h3>
+                                <span class="event-date">
+                                    📆 <%= new Date(event.date).toLocaleDateString('en-IN', { weekday: 'long' ,
+                                        year: 'numeric' , month: 'long' , day: 'numeric' }) %>
+                                </span>
+                            </div>
+                            <div class="event-card-body">
+                                <p class="event-description">
+                                    <%= event.description %>
+                                </p>
+                                <div class="eligible-depts">
+                                    <strong>Eligible Departments:</strong>
+                                    <% event.eligibleDepartments.forEach(dept=> { %>
+                                        <span class="badge">
+                                            <%= dept %>
+                                        </span>
+                                        <% }) %>
+                                </div>
+                            </div>
+                            <div class="event-card-footer">
+                                <a href="/register/<%= event._id %>" class="btn btn-primary">Register Now →</a>
+                            </div>
+                        </div>
+                        <% }) %>
+                </div>
+                <% } %>
+    </section>
+
+    <%- include('partials/footer') %>

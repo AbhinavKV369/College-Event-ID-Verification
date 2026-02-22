@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+
+    <div class="page-header">
+        <h2>📅 All Events</h2>
+        <p>Browse all upcoming college events</p>
+    </div>
+
+    <% if (events.length===0) { %>
+        <div class="empty-state">
+            <p>No events found. Please check back later.</p>
+        </div>
+        <% } else { %>
+            <div class="events-grid">
+                <% events.forEach(event=> { %>
+                    <div class="event-card">
+                        <div class="event-card-header">
+                            <h3>
+                                <%= event.title %>
+                            </h3>
+                            <span class="event-date">
+                                📆 <%= new Date(event.date).toLocaleDateString('en-IN', { year: 'numeric' ,
+                                    month: 'long' , day: 'numeric' }) %>
+                            </span>
+                        </div>
+                        <div class="event-card-body">
+                            <p>
+                                <%= event.description %>
+                            </p>
+                            <div class="eligible-depts">
+                                <strong>Eligible:</strong>
+                                <% event.eligibleDepartments.forEach(dept=> { %>
+                                    <span class="badge">
+                                        <%= dept %>
+                                    </span>
+                                    <% }) %>
+                            </div>
+                        </div>
+                        <div class="event-card-footer">
+                            <a href="/register/<%= event._id %>" class="btn btn-primary">Register →</a>
+                        </div>
+                    </div>
+                    <% }) %>
+            </div>
+            <% } %>
+
+                <%- include('partials/footer') %>
